@@ -1,55 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1794515154;
-	b=psl64HfaQwOegZR0CxN3RsY3MJIt9upkdHl8faiiLYVVasQZNmXM0t6VUA4Mu0whfU7k
-	 armo8OszoDaxtlTVARWbsZ/aglhbD1mQZ0pXkzSVhql8ATCOly05Nt0h3SnYsAV3I5+vx
-	 yv3SifY51smMCvh8kUsCESsD1x77C9Ldxm4h2/CYy6qRHSn15UMgzxsr2Dh3ijokJijgM
-	 1VwBdyAQrIkez8JxZp97b6lNdaZeqz7KDsVsXqgt7DywhfKKlcUSO6CS0Bk2BL7auUQqF
-	 PmkMxWc6aq/8UHNu42oQ/vJZuaOPSxdvAonc9Q3hi13+/Qu1eXHY618VvmxBs6FkXNA==
+	t=1796963135;
+	b=DG59SyDj/vkAojBfLcxmgGBDgy2U5uPYH+J023IRGNpOT4jhV57t/1mhVSRoC66yGQap
+	 v8OfsIpQ5jDNamCHoQ6pyMqX/fzTo/8+IapIq9X1i+GxGTumKFclyO+XE9OGfq/h8MNvv
+	 Fojgj1kz+k47lfKBi4L5UtE2gKmmk+l3hgUycaOIC+zCxELYWIwTSUsMMfrZLN1u2J1tv
+	 oMO0bfnRKTYMfXv+Xw8DAtsfWftAwiafYHe6RGYHyScLpQIbmcBJBmAXQI5d1YLThqwCX
+	 zKlmMd/t1xUjRDMgLOS5+j9Cplv1uVoSyfwQRCUXtOC4EWBlrbHL+gTzUacPxxOwF5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1794515154;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rM527yu1D13pZ28TgOT2AsaYTjNbfnhY4LASaW1TbCY=;
-	b=DeVSX6jhjp2L4CQfVtFUA0CxngnJY/yTjjaYdskUa77ApezyZmVYqJg1+AcyFeOdlbx8
-	 Y5vsDoHoGHt0AI7DO5TDWZPP7Bhff1xfLxVAJJDUgEM2OphQ2N35GOCir2JrAVQ8tAVuB
-	 OY1CLKICTRbcsE/G0Ax3cU/dGBQ651d8Pm1gru/KzN5QZritrx4sbshEA3gCcJ+eBOLyW
-	 jd7SeKYWKsQfxM/ND+8EGc53InOORdZT3W56nlkWSnTrwpIFfqVhdZ0zWbVMbxMYy4UrW
-	 pHiqKkh033C/ZZbG8gHeT1ZQJQNtp3AR37eDRwTLANWPM5NiGnL9qia6Su1XTQ7JP8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796963135;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=z4CyNUJVtuO33uDiydXKC4Nn79mx1H8amB98bwNd2Z4=;
+	b=u+K97RS2zUZoWW80tEfnQAl+hQOWkno4BtD2l+Y9IYOs+lwBcquYPsL2gj15GJMKsyEp
+	 BkkuauUt6Kk1MT3cuSofzJSbbu5s+eXCVpHqzMh3erBxXbKmEYOvHU7edVsfLCPnDRC+F
+	 TErqp4FlOXKrHBRcIHLsgq6yUai/QxUQGISjCgkkdMitg0jUDfLFSm8ABHc0SiSuo6wjS
+	 fSRDAtUNeXqneXlrxznxNiLhEL6v484UJzBMlKYPaxQjMicaaWPsJwXQsqiRQ1mbEl3hX
+	 Rk01hEmzNbsJBm7IpFlFZqaPZb+JPU2fVA1o5w9Ppo+aMnvQ0rYFhWKoXWGN8L1oUcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr0eumB+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FF847rll;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D964606A33F
-	for <ksummit@lists.linux.dev>; Thu, 12 Nov 2026 20:25:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8620606A31A;
+	Fri, 11 Dec 2026 04:25:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr0eumB+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DE4F1F00930
-	for <ksummit@lists.linux.dev>; Thu, 12 Nov 2026 20:25:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FF847rll
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97DB31F0092B;
+	Fri, 11 Dec 2026 04:25:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1794515154;
-	bh=rM527yu1D13pZ28TgOT2AsaYTjNbfnhY4LASaW1TbCY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nr0eumB+TAgvimd9aoSfe4jg5d8Am6Zqh5Wuyxig7fP3qU26RNovxlhslzUZ+/zIJ
-	 Uex5ZC9XAIt+zm5EEatw5M8DUH6378Z5ZS51/XS47G558GsufR3rGjY8MSyWWZ7tOk
-	 DRSOVtrCzK2QNqCnvHHGk4LnYg+yHfiXZZSfMMltH0Poa7fZ3wOzeT2tG2VD7rk9+J
-	 +lSihpGEvY9fsuIRSwuk3y/qQ2SXj44FESvb1aiVZML3Fmqd1x1EZTvMwyNEqrQdIW
-	 f4f++CSs/5Qo2m9lB88HGcbfsAqdWHTVEtgEyNFpbpMGWgGK2GyqjhU+Qb612Vj8XJ
-	 c0Fkt2rt3qGGw==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5be3d5927ceso252722e87.3
-        for <ksummit@lists.linux.dev>; Thu, 12 Nov 2026 12:25:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFYwGr+cmHzugHu+Ls+uu+xQ4qI23uXmVzCpgnzHMNK1PI2di8YwZkdEH06hMRNi+tcxuaAgFdc@lists.linux.dev
-X-Gm-Message-State: APuU4Z97lW/UyQdDuXysVjf0uViPGFiL1rUht6TwZXLbocWzhWd6O76b
-	a1n+dOxfhvHHbNM7jASZvMKm1y7/4MU93wZ4eGYsvkxXcpi8RHTXWoNfhLyQBjuPv511Iyw3xz0
-	4zo8O+GgU3+uIgLU2RvC9IB4vMjXXjxU=
-X-Received: by 2002:a05:6512:398f:b0:5bf:e540:8606 with SMTP id
- 2adb3069b0e04-5c1709d8e46mr173072e87.59.1794515152658; Thu, 12 Nov 2026
- 12:25:52 -0800 (PST)
+	s=k20260515; t=1796963135;
+	bh=z4CyNUJVtuO33uDiydXKC4Nn79mx1H8amB98bwNd2Z4=;
+	h=From:To:Cc:Subject:Date;
+	b=FF847rlliKFeIHg058k4EZb7uCtfsrCtVnpjyhV6AEFe6601KF8roIyTdY7a8EpNr
+	 HSqs/6gixcR4ljvOrsBZ1KtHSK5K7fhRXj/a2ViK60bsNKHk6espL4UOU3jwjR7waS
+	 Ud04vY9IrbHGvUe6qx2tifaeo8TqWrz5tvbqaQ3soCbrDyTlWOF2hZSFdNPFLgzxri
+	 gsmCeanBilChuAxtg03K1OlNJJO/08dqTJrJNKtqUBNzfjJB2XG3f4+6k9kmO4WH9U
+	 Bb37cXY3Z3Idb1JnOxKlErp2ooU9LxwFug3OUKI52tFLmQemizRsLsttufkpqX1Oq/
+	 ppt+oGAgWw11A==
+From: Sasha Levin <sashal@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	workflows@vger.kernel.org,
+	ksummit@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Mark Brown <broonie@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+	Leon Romanovsky <leon@kernel.org>,
+	Konstantin Ryabitsev <konstantin@linuxfoundation.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Dan Carpenter <error27@gmail.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Julia Lawall <julia.lawall@inria.fr>,
+	SJ Park <sj@kernel.org>,
+	Bradley Morgan <brads@mainlining.org>
+Subject: [GIT PULL] Agent skills for v7.5
+Date: Thu, 10 Dec 2026 23:25:31 -0500
+Message-ID: <20261211042531.621264-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: ksummit@lists.linux.dev
 List-Id: <ksummit.lists.linux.dev>
 List-Post: <mailto:ksummit@lists.linux.dev>
@@ -59,177 +84,89 @@ List-Unsubscribe: <mailto:ksummit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ksummit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261111225940.1573565-1-tytso@mit.edu> <20261111225940.1573565-6-tytso@mit.edu>
-In-Reply-To: <20261111225940.1573565-6-tytso@mit.edu>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 12 Nov 2026 21:25:40 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0g=9eo26EwabnKBS-qM+YV4gTqZO4bO3EwpSr1N3SLDWg@mail.gmail.com>
-X-Gm-Features: AclHuK8AK-YCIRGgFSyL8HURcsSl3PSuZZQrLFmJgc1XyrQkd4ueYU159Gy5kxo
-Message-ID: <CAJZ5v0g=9eo26EwabnKBS-qM+YV4gTqZO4bO3EwpSr1N3SLDWg@mail.gmail.com>
-Subject: Re: [PATCH v5 5/6] agents: add a skill to write commit messages
-To: "Theodore Ts'o" <tytso@mit.edu>
-Cc: workflows@vger.kernel.org, ksummit@lists.linux.dev, 
-	Sasha Levin <sashal@kernel.org>, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Mark Brown <broonie@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Leon Romanovsky <leon@kernel.org>, 
-	Konstantin Ryabitsev <konstantin@linuxfoundation.org>, Thorsten Leemhuis <linux@leemhuis.info>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Kees Cook <kees@kernel.org>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Dan Carpenter <error27@gmail.com>, 
-	Miguel Ojeda <ojeda@kernel.org>, Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
-	Julia Lawall <julia.lawall@inria.fr>, SJ Park <sj@kernel.org>, 
-	Bradley Morgan <brads@mainlining.org>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 12, 2026 at 12:00=E2=80=AFAM Theodore Ts'o <tytso@mit.edu> wrot=
-e:
->
-> From: Sasha Levin <sashal@kernel.org>
->
-> Assistants are asked to commit a fix with a detailed message, and the
-> find-fixes and stable-tag skills leave their tags for that message, but
-> nothing says how to write it. Messages written by assistants tend to be
-> long, and Linus recently asked that pull request text written with an
-> LLM be less verbose and prefer the imperative voice.
->
-> Add a skill that sends the agent to the parts of submitting-patches.rst,
-> 5.Posting.rst and the maintainer documentation that cover commit
-> messages, cover letters and pull requests, and to the P: profiles of the
-> changed files. It adds what agents get wrong: stating only what the
-> change and the supplied sources support, keeping the text short and in
-> the imperative mood, and adding no tags that were not supplied.
->
-> When a semantic patch found the bug, the message includes it, or its path
-> when it is under scripts/coccinelle/, so that reviewers and the
-> Coccinelle developers can see it and run it again.
->
-> Point the bug-fix procedure in coding-assistants.rst at the skill.
->
-> Link: https://lore.kernel.org/r/CAHk-=3DwgXU50=3DKgZNZc1JDxsSxg9Z+DjG1_2y=
-U-fNXpZtUe4XDw@mail.gmail.com
-> Link: https://lore.kernel.org/r/50531bd9-f3ea-2d45-7b3a-a96a446a8fcc@inri=
-a.fr
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> Link: https://patch.msgid.link/20261020161642.3713052-6-sashal@kernel.org
-> Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Hi Linus,
 
-Looks reasonable to me.
+Please pull the agent skills for 7.5. This is v5 of the series, which Ted
+rebased and added a KUnit skill to, with the review comments on it folded
+in:
 
-Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
+  https://lore.kernel.org/all/20261111225940.1573565-1-tytso@mit.edu/
 
-> ---
->  Documentation/process/coding-assistants.rst |  9 +++--
->  agents/skills/commit-message/SKILL.md       | 45 +++++++++++++++++++++
->  2 files changed, 51 insertions(+), 3 deletions(-)
->  create mode 100644 agents/skills/commit-message/SKILL.md
->
-> diff --git a/Documentation/process/coding-assistants.rst b/Documentation/=
-process/coding-assistants.rst
-> index c2f9b71650c1..f0bae6bfe9a0 100644
-> --- a/Documentation/process/coding-assistants.rst
-> +++ b/Documentation/process/coding-assistants.rst
-> @@ -41,6 +41,8 @@ The following skills are available:
->    returns its stable tag, or checks an existing one.
->  * agents/skills/find-siblings/SKILL.md looks for the same bug elsewhere =
-in the
->    tree.
-> +* agents/skills/commit-message/SKILL.md writes, rewrites or reviews a co=
-mmit
-> +  message or cover letter, and writes the text of a pull request.
->
->  Licensing and Legal Requirements
->  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D
-> @@ -87,9 +89,10 @@ these steps:
->     another one. The fix must not add build warnings and must pass the
->     checkpatch.pl checks (see submitting-patches.rst). Then look for the =
-same
->     bug elsewhere with the find-siblings skill.
-> -6. Commit the working fix with a detailed message describing the problem=
-, the
-> -   solution, a Fixes tag determined with the find-fixes skill, and a sta=
-ble
-> -   tag if the stable-tag skill calls for one.  Do not add a Signed-off-b=
-y tag.
-> +6. Commit the working fix with a message written with the commit-message=
- skill,
-> +   describing the problem, the solution, a Fixes tag determined with the
-> +   find-fixes skill, and a stable tag if the stable-tag skill calls for =
-one. Do
-> +   not add a Signed-off-by tag.
->  7. Identify the maintainers and lists using scripts/get_maintainer.pl.
->     Documentation/process/security-bugs.rst shows how to do that.
->  8. Indicate what could not be done. If the fix could not be built or tes=
-ted, or
-> diff --git a/agents/skills/commit-message/SKILL.md b/agents/skills/commit=
--message/SKILL.md
-> new file mode 100644
-> index 000000000000..c75f028c56da
-> --- /dev/null
-> +++ b/agents/skills/commit-message/SKILL.md
-> @@ -0,0 +1,45 @@
-> +---
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +name: commit-message
-> +description: >-
-> +  Write, rewrite or review the commit message for a Linux kernel change =
-or
-> +  the cover letter for a patch series, and write the signed tag and pull
-> +  request text for a subsystem pull. Use when committing or preparing
-> +  patches, when asked to improve or check a commit message, or when
-> +  preparing a pull request for an upstream maintainer.
-> +---
-> +
-> +# Write a commit message
-> +
-> +Read "Describe your changes", the sections on tags, "The canonical patch
-> +format" and "Commentary" in Documentation/process/submitting-patches.rst=
-, and
-> +Documentation/process/5.Posting.rst for cover letters. Follow the mainta=
-iner
-> +profiles, the `P:` entries in MAINTAINERS, for the changed files; they t=
-ake
-> +precedence. Follow the rules for skills and for attribution in
-> +Documentation/process/coding-assistants.rst, and
-> +Documentation/process/generated-content.rst when a tool found the proble=
-m.
-> +When editing someone else's message, also follow
-> +Documentation/maintainer/modifying-patches.rst.
-> +
-> +- State only what the diff and the sources you were given support, such =
-as a
-> +  bug report, a crash log, test results, or the list discussion found wi=
-th
-> +  `lei q` on lore.kernel.org. If the reason for the change is not known,
-> +  return no message and say what is missing.
-> +- Take the Fixes and stable tags from the find-fixes and stable-tag skil=
-ls.
-> +  Add other tags only when they were supplied or given on the list. Neve=
-r add
-> +  a Signed-off-by.
-> +- If a semantic patch found the bug, include it in the message between
-> +  `// <smpl>` and `// </smpl>` lines. For one under scripts/coccinelle/,=
- give
-> +  its path instead.
-> +- Use the imperative mood and keep the message as short as its content
-> +  allows. Leave out markdown, labels such as "Root cause:", intensifiers=
-, a
-> +  restatement of the subject, and the story of the investigation.
-> +- Check the result with `scripts/checkpatch.pl --no-signoff`.
-> +
-> +For the signed tag and email of a pull request, follow
-> +Documentation/maintainer/pull-requests.rst,
-> +Documentation/maintainer/rebasing-and-merging.rst and
-> +Documentation/maintainer/messy-diffstat.rst. Summarize what the pull con=
-tains
-> +and why from the commit messages in the range, in the same voice, withou=
-t
-> +repeating the shortlog. Ask the caller for conflict resolutions and test=
-ing
-> +that the history does not show.
-> --
-> 2.53.0
->
->
+v5 went into linux-next on next-20261127, and the review fixes were folded
+in on December 7. There are no conflicts with your tree as of 7.4-rc6 or
+in linux-next.
+
+One objection is still open. Krzysztof doesn't want a new top-level
+directory for this and would rather have it under Documentation/ or
+tools/. We kept agents/ because the skill format is markdown with its own
+layout, which doesn't fit the Documentation/ tooling, and a skill can also
+carry scripts. Only coding-assistants.rst, MAINTAINERS and one
+cross-reference between skills name the path, so it can move later.
+
+The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
+
+  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/sashal/linux.git tags/agents-7.5
+
+for you to fetch changes up to 1c9bea2eee308fe0142c69a61ebad95b067bca4f:
+
+  agents: add a skill to write KUnit tests (2026-12-07 08:09:13 -0500)
+
+----------------------------------------------------------------
+Agent skills for v7.5
+
+Add agents/ as a home for skills for coding assistants. Skills use the
+Agent Skills format: one directory per skill with a SKILL.md entry point.
+Each one points at the process documentation that covers its task and adds
+only what assistants tend to get wrong.
+
+ - find-fixes determines the Fixes tag of a bug fix, and returns no tag
+   when the origin of the bug cannot be established
+ - stable-tag decides whether a fix goes to stable and which releases it
+   should reach
+ - find-siblings looks for the same bug elsewhere in the tree, with
+   Coccinelle when it is available, and reports the sites it finds
+ - commit-message writes or reviews commit messages, cover letters and
+   pull request text, keeping them short
+ - writing-kunit-tests, from Ted Ts'o, designs, writes, verifies and
+   reviews KUnit tests
+
+coding-assistants.rst lists the skills, and its bug-fix procedure uses the
+first four. Those four only inspect and report: they do not change files,
+create commits or tags, or send mail.
+
+----------------------------------------------------------------
+Sasha Levin (5):
+      agents: add infrastructure for agent resources
+      agents: add a skill to determine Fixes tags
+      agents: add a skill to determine stable tags
+      agents: add a skill to find other instances of a fixed bug
+      agents: add a skill to write commit messages
+
+Theodore Ts'o (1):
+      agents: add a skill to write KUnit tests
+
+ Documentation/process/coding-assistants.rst        |  37 ++-
+ MAINTAINERS                                        |   6 +
+ agents/skills/commit-message/SKILL.md              |  48 +++
+ agents/skills/find-fixes/SKILL.md                  |  39 +++
+ agents/skills/find-siblings/SKILL.md               |  36 +++
+ .../skills/find-siblings/references/coccinelle.md  |  66 ++++
+ agents/skills/stable-tag/SKILL.md                  |  77 +++++
+ agents/skills/writing-kunit-tests/SKILL.md         | 349 +++++++++++++++++++++
+ 8 files changed, 655 insertions(+), 3 deletions(-)
+ create mode 100644 agents/skills/commit-message/SKILL.md
+ create mode 100644 agents/skills/find-fixes/SKILL.md
+ create mode 100644 agents/skills/find-siblings/SKILL.md
+ create mode 100644 agents/skills/find-siblings/references/coccinelle.md
+ create mode 100644 agents/skills/stable-tag/SKILL.md
+ create mode 100644 agents/skills/writing-kunit-tests/SKILL.md
+
+-- 
+Thanks,
+Sasha
