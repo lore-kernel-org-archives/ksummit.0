@@ -1,47 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308784;
-	b=oWCrQP55WoKBGn9rG/GhMD4tCkNaPUDNZFn4jbhzXXh4PgFfzsIiW7vwQn2cpPyZAbgE
-	 W3dPCeXPmoFnBf5R7PNUX+LOIBL+Nb6CXg5/yDoaBYwDcbqWZ+lymdcWZKQ31qHDBxQcn
-	 Y05jaZ+Se+Fb4gWKxEftu4v5GQjyMj7Bu6cwgNRoh7qseQfL+cHP9z6/efHBI5ntCtLJ8
-	 h3Dhe64CJo2SHJORVbZXrWDXc/IkWxPFMD/vieUvyBMVXcou4Y9E0qrv84fhjnV8lJDQb
-	 1TNvAoKEgazAbeLyqKbYADGIyy9Wh9pXp74IwJN8gqYFd+35SelZanAyYfOr0nsmcWQ==
+	t=1797806994;
+	b=SGEk+OvPQSnjRQ+VDjeRq+qIXau9asaKD/jmQHNc9LNAr35g7LURs9D4klpH5x02zob0
+	 e5q3BXx0VY+oZn7V9i5Z/Vev/CPPx5IG80yCykExFJxOFJ+FdyE7d854RRLfPtlXX6Wyx
+	 HijBJ+mn24u7VO085nEbrTgFeEVvEvP2SAz7hldqhIda0ECzR1b6sxmXnpn/qRK1TqxTS
+	 9fvsE5JSua5vNIHYFoqtIK+CS7Pb6BD9k7664v4qlNrGCJ/LjDaELp3IRqXSZUhV6ZNct
+	 t1tFaeLiwJqSjTnUrUD5E8r4KzhZJbP4YNVoUYX5qvOymqPC7MkXqdAipycdXafuXnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308784;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UEiFGmLrgFDe7ORf7reYX72fOMgMEgK6ypeMNPK1sXo=;
-	b=kvhhwsd9PJ1JCzv2Ktfm8x93XFHXsbsQdxL4yHQG3nIigv16ibciMHtWubRhD1zeSYXx
-	 ec39IKew9NX92afujnDcBGu2hV9BGt+HR/j6L5Ja4yOsU9g7WwZtQkTRkSVBQ9msdC17t
-	 bEpLrnDX/DtKw7xkhPTUAXpUuHddaWW01VKvTOAZ0ORAXmSwxTZ8L74wmotA4Xmr5ztST
-	 kpBpcYct99qeRDIQvNXFwNtMO10ICmrjtwxdFM592e8oVJbQK7SWP5rIRNX5Jvc3YCb5h
-	 4JHBQ0ihPbfVSEbTIdg4GpiupHBYcO/JJXr3wdghAMTI6Tyxg6yGh87iHfgKVBQZo6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806994;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IO90FIE4f/KBzLNccPmmc/5YgKQ5sN8aB+y4VbF3dMY=;
+	b=cQJ7qvTProfPsDTkhu+Efaui8Y1xFp1DkZkaqeq2GmrccwW+TL9KWy7RK4nUtQ8BnXFG
+	 VtCbTDet03e9K973o16f1lT7cm9rAAG6uWRFmEobbcFAkE57AaWSEJf4g1qgS3RKmFiQ9
+	 mPhe3ajSk6rHh0oBDyiuYSwqDeyzvNUrz+EZ2BHIfpAFGvYnfLkd7qeOAr+/En7XkD3Nw
+	 SD3ouaWYQaWy1pwvM0gPoiaFTmUcGDiDdvosVMkOSYVNeofCImYTIBnzY1lc9U3Yrnie+
+	 qdA1TbaD5AQZjrdFBzciKYwqUjRTJyeUKO3VggOLwuTjxaocUlpdE8M7VHaZBUhHINQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbwwgVzE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+kWM5Uv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F190606A31D;
-	Tue, 15 Dec 2026 04:26:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80626606A31A;
+	Sun, 20 Dec 2026 22:49:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbwwgVzE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A1741F00936;
-	Tue, 15 Dec 2026 04:26:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+kWM5Uv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E2881F000D9;
+	Sun, 20 Dec 2026 22:49:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308784;
-	bh=UEiFGmLrgFDe7ORf7reYX72fOMgMEgK6ypeMNPK1sXo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mbwwgVzEnU9nRVWnn5aAxjxoiGFNYRW8h/qxC0iFjXSJ55xk2IxWhBb6sKq6OtWeZ
-	 jO6NM01aLrq14Vd5S3ZBYOrLIDKXAtxSRh03bRZ2vZFSNmQwopr/BGzLJUp8+7Q6fO
-	 cry4QrXTIdih6QgGjbRr5ZbHKzQT2iyEn277JTZQoHJuOdH6gk+J6+ibG6ZHo0s0dO
-	 vHG19LUgILmNetjp8j9vJ4X85bk4AeQGWQj4t0fkX3+U9M9OvraBgPNswyd0/L448j
-	 d4x4tmIE2T63/50/OCsKK6G/yNDY/d394c5lJ7nYkLbhmHTkJDVzOLeaAvzCc/jACC
-	 5qQVW9Ko/sdXA==
-Message-ID: <8f74920b-ba4a-497f-a565-5ca3bea4dab1@kernel.org>
-Date: Tue, 15 Dec 2026 05:26:10 +0100
+	s=k20260515; t=1797806994;
+	bh=IO90FIE4f/KBzLNccPmmc/5YgKQ5sN8aB+y4VbF3dMY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=d+kWM5UvSXcuZv1YJ9+E+maKjRcwyd3WA1rIVDRJvsGsirioieGECvsAwi79iXPDX
+	 MKpIoLJl5MWvMzPdGyyNnkxTCMpMFysNMUACfgEoFfp1uGjHCwPzw/otXKxm73Mqxc
+	 X54rr61FdHqfyxo4tHFk5nnE1k0Kdu7i29GqbXJZtOK4CGhXiFDb66aPU5TSqZqwoD
+	 fLOwMKQ9HBx2zb9MMD2L32dIXLmVQwQMvIV6tgKnYBv9/x+1EWvRr8lEx2Dl1BU4L+
+	 Ah+T7m58i4apOjP4iw49aDE1DV1TO4ItIWJK7T8zCUcQ5a3ktDyUTgSCHuOuMq+US4
+	 uHkrG2+GUTDHw==
+Date: Sun, 20 Dec 2026 14:49:52 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Theodore Ts'o
+ <tytso@mit.edu>, Lorenzo Stoakes <ljs@kernel.org>, Laurent Pinchart
+ <laurent.pinchart@ideasonboard.com>, Vlastimil Babka <vbabka@kernel.org>,
+ workflows@vger.kernel.org, ksummit@lists.linux.dev,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Mark Brown <broonie@kernel.org>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Andrew Morton
+ <akpm@linux-foundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>, Mauro Carvalho Chehab
+ <mchehab+huawei@kernel.org>, Leon Romanovsky <leon@kernel.org>, Konstantin
+ Ryabitsev <konstantin@linuxfoundation.org>, Thorsten Leemhuis
+ <linux@leemhuis.info>, "Michael S. Tsirkin" <mst@redhat.com>, Kees Cook
+ <kees@kernel.org>, Geert Uytterhoeven <geert@linux-m68k.org>, Dan Carpenter
+ <error27@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Alexei Starovoitov
+ <alexei.starovoitov@gmail.com>, Julia Lawall <julia.lawall@inria.fr>, SJ
+ Park <sj@kernel.org>, Bradley Morgan <brads@mainlining.org>
+Subject: Re: [GIT PULL] Agent skills for v7.5
+Message-ID: <20261220144952.7355ed03@kernel.org>
+In-Reply-To: <20261211042531.621264-1-sashal@kernel.org>
+References: <20261211042531.621264-1-sashal@kernel.org>
 X-Mailing-List: ksummit@lists.linux.dev
 List-Id: <ksummit.lists.linux.dev>
 List-Post: <mailto:ksummit@lists.linux.dev>
@@ -51,102 +73,40 @@ List-Unsubscribe: <mailto:ksummit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ksummit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [GIT PULL] Agent skills for v7.5
-To: Sasha Levin <sashal@kernel.org>,
- Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Theodore Ts'o <tytso@mit.edu>, Lorenzo Stoakes <ljs@kernel.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Vlastimil Babka <vbabka@kernel.org>, workflows@vger.kernel.org,
- ksummit@lists.linux.dev, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Mark Brown <broonie@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
- Leon Romanovsky <leon@kernel.org>,
- Konstantin Ryabitsev <konstantin@linuxfoundation.org>,
- Thorsten Leemhuis <linux@leemhuis.info>, "Michael S. Tsirkin"
- <mst@redhat.com>, Kees Cook <kees@kernel.org>,
- Geert Uytterhoeven <geert@linux-m68k.org>, Dan Carpenter
- <error27@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
- Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Julia Lawall <julia.lawall@inria.fr>, SJ Park <sj@kernel.org>,
- Bradley Morgan <brads@mainlining.org>
-References: <20261211042531.621264-1-sashal@kernel.org>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261211042531.621264-1-sashal@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 11/12/2026 05:25, Sasha Levin wrote:
-> Hi Linus,
+On Thu, 10 Dec 2026 23:25:31 -0500 Sasha Levin wrote:
+> Add agents/ as a home for skills for coding assistants. Skills use the
+> Agent Skills format: one directory per skill with a SKILL.md entry point.
+> Each one points at the process documentation that covers its task and adds
+> only what assistants tend to get wrong.
 > 
-> Please pull the agent skills for 7.5. This is v5 of the series, which Ted
-> rebased and added a KUnit skill to, with the review comments on it folded
-> in:
+>  - find-fixes determines the Fixes tag of a bug fix, and returns no tag
+>    when the origin of the bug cannot be established
+>  - stable-tag decides whether a fix goes to stable and which releases it
+>    should reach
+>  - find-siblings looks for the same bug elsewhere in the tree, with
+>    Coccinelle when it is available, and reports the sites it finds
+>  - commit-message writes or reviews commit messages, cover letters and
+>    pull request text, keeping them short
+>  - writing-kunit-tests, from Ted Ts'o, designs, writes, verifies and
+>    reviews KUnit tests
 > 
->   https://lore.kernel.org/all/20261111225940.1573565-1-tytso@mit.edu/
-> 
-> v5 went into linux-next on next-20261127, and the review fixes were folded
-> in on December 7. There are no conflicts with your tree as of 7.4-rc6 or
-> in linux-next.
-> 
-> One objection is still open. Krzysztof doesn't want a new top-level
-> directory for this and would rather have it under Documentation/ or
+> coding-assistants.rst lists the skills, and its bug-fix procedure uses the
+> first four. Those four only inspect and report: they do not change files,
+> create commits or tags, or send mail.
 
-Yes, I do object against another top-level directory, because this is
-mostly (or even entirely now) Documentation. We have different formats
-in the documentation, not only RST, but also YAML for Devicetree
-bindings. If you have scripts, these should go to scripts/ or tools/.
-The point is that "agents" are not special, it's just a tool, and as a
-standard tool should not be treated specially.
+Is there any guidance on what should end up in the "skill" files
+and what is the sensitivity to different models here?
+The first two things you're adding (fixes and stable) most models
+get right (or should I say on a quick read on what you're adding 
+I don't think it will make much difference in cases they get wrong).
 
-Best regards,
-Krzysztof
+For code review (sashiko, review prompts) we seem to periodically
+revisit the topic of models getting better and the written down
+instructions becoming noise / waste of input tokens.
+
+Is it reasonable to have some benchmarks to check which content
+matters and whether it still matters as training ingests
+all our rants?
