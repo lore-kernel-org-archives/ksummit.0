@@ -1,51 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798502008;
-	b=islhVSkfmW0wG82Clzgf7cUP6fLVfrmJvup/mEWg7r8aSXisUT9M2ZoIo2qBUxuVOyko
-	 4EOp6RZnqmsusO9f+TnIg56JPB5V26zt9vYHTJmVRrz4DZkI9t+n80iogVxqCOnT4Gn6J
-	 q9VcSJs2eoEssUR5GUaEsywaBIEC2AsLGcPsth2mjafA67DQ1ixLcMAjPXo8XD5x5m2HJ
-	 PjT3eZosdtadpQDgpyfuKm7DbH+o4dnmg0jgg5EEfQaTrwtE5gRlBSfpOtqtYjTVyrzmi
-	 iRY5h2JaZIK0yob8nJJ6SKp4JQl4sdT/ts950njetTOz7v/FlBk0H6NSiQtywetbNOA==
+	t=1798560322;
+	b=HhtFCK4yaw9dSC6VLqybq4tCzxgTnd/fKQL93MHyLrxuJsPEW1PsrWrP0E/kWF4mssQf
+	 LHDfNyxR8mS8xaERfFUnNNNhb0FtWZAxbYXG5EFXK1G+dHO/3SaBSXNVhWt9l0qXVgPQH
+	 zire3FJdLH0QD5Rywm++F7JdgT0uQ4Nbji4GNOQXU/lUZgB0EvDBjkvQcyLpTBvIUwHdc
+	 dLumJyqz+k3fsmhMhowKJbbNAQz2qBh/rNGmFCt6qyrAHygt6N4wEAsTROczkShv1yb82
+	 RNCHaiaLqU+2NGI2ZueEJvheU1MBYnw8fH8bb56BTn8wZ15NVj3dKG9GCvZtaJZFAFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798502008;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zkyWKVgSx/AL7StPY009QHqVkBfDDk6lqF2NZzu/uX4=;
-	b=bEWSNAZzyBuO1OBZEUOe0CJGKLHQDqzGhXyTuU7MzQeLRbbsQkbeYPbkBTzxFilRFHLf
-	 1aO2pDp8SR7OZf26wAD+s8Bt0RSWA5IvklRwWYurKH/1U6dzWTa8r9WrGTgfKH1FZS/wI
-	 dwL2sn6iZ9yD/Hw+vTjM+QM4jIdGzOiKSbSuW5zYXyVGhBXtsmogoGCXZnoo3uiDRSOAs
-	 GyynUar9OP7MM8ruxb9n+HNEzq9DtEl0Yg0b6UtTSetfC9YnI04/93w6gjyaf9XuFD5W9
-	 TXR5r/zO9/HC/pmDV8FjSv4rafMRSEuNtONhkiWimcYIQUY7XCvtw47I5ljmGZc/fAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798560322;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=jMmbf83OvA0RehyLGLvunE71NExIcMQt2HDdrJlokgY=;
+	b=xYiamfttDqL/Ykjpfl3/eyONxZ3MjvYLTXDTV2HWbXGxqySbNQsQfWk9m4LLzY+cluRX
+	 hsD0O5iDpDJ5uHujizx986e3Zv40i8GD0e+IoqcGX6aemUNdEPyJ7otPZBoiaVudOJSjl
+	 2iQbzpEKMmaQnCHoUnNnbdxu00WTDRNuKX4EAGfmraFmxgCBTpEEKfMqe7T9NgmtLek5j
+	 oYxMHtoaob5LtY6J5o8rdvEqgH8WjIxpJR1oZ1yN+zGtdcCrYlNYHr2uC+54GyQ8BkA7A
+	 r6W5osELJAWMGZb394SRo0GBHL0qwLV1N+VSSr9Vb4gW/IAtfXSljWON+5mKHa+7htA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BngmLHRg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=LjLtqZs8;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A7D606A31F;
-	Mon, 28 Dec 2026 23:53:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C09D606A31F
+	for <ksummit@lists.linux.dev>; Tue, 29 Dec 2026 16:05:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C09D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BngmLHRg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3D041F000D9;
-	Mon, 28 Dec 2026 23:53:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798502007;
-	bh=zkyWKVgSx/AL7StPY009QHqVkBfDDk6lqF2NZzu/uX4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BngmLHRgtrm+LhG3xTBXbfCaQRXWh9hAACqcVCFVe3RZ+9CKAbRjuTWnLx5OCJ5MS
-	 rkVI0tkrrjpPig60j0liOP+TwPNfnabKLH2Bjb98pq8b0u6BI4Z9T0WgC17X/Tcjl3
-	 A1RD4Af/bXiAFfkMxZrkXSeYGgijJuRzSdgbpytqTvDmEyzJ6gJvzMvwqt5qA8N7OH
-	 HTtzXJWqJGAc7xIgA4lraS4tUPXDID28HrPxZOdFyaFfl7IIDjBggFhJLJucFsTrMc
-	 Wf5OqfCBEkNtpa48fs/BQYwuY2XLkuKDKNcBmw6DJqboCvVayxc/tawxZUjq7WpKeR
-	 kmBqtlrttFrjA==
-Date: Mon, 28 Dec 2026 15:53:26 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Jonathan Corbet <corbet@lwn.net>
+	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=LjLtqZs8
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 5AB584091D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1798560320; bh=jMmbf83OvA0RehyLGLvunE71NExIcMQt2HDdrJlokgY=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=LjLtqZs8B9ns30AxQKQNetX4dLBwgHbiywawI44GTebdXpPbduYFSl/zTkSLxMtB7
+	 0A/hH4mXC3MbFWjc+HaPIaEMf4MiLHPq6Udwk1p0cKOyXG8amPJzJ43LUqL8OBwMLS
+	 obEtgBRm5UDb7iwqLLr4jY9L5VY4Y9pmwTVUITnN04JDDVm10RJkUXn1UH5ctADKUK
+	 Cadh4abt9bt/XA33GCMs4Zu97Ev+P7vIwg1ZdMzFxMUKgSI/j3BgDYrJacPg7fSIeb
+	 Xdh1Rrgb41E/cf+hu3pMe1JkMSUGwPnXGpIzVgTD+gnHQTn/+ejF9uKifzd6Nk/fML
+	 p1FTve4iBIX5g==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 5AB584091D;
+	Tue, 29 Dec 2026 16:05:20 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Eric Biggers <ebiggers@kernel.org>
 Cc: ksummit@lists.linux.dev, linux-doc@vger.kernel.org
 Subject: Re: Acceptance criteria for documentation translations
-Message-ID: <20261228235326.GM2550@sol>
-References: <87jykt5gxw.fsf@trenco.lwn.net>
+In-Reply-To: <20261228235326.GM2550@sol>
+References: <87jykt5gxw.fsf@trenco.lwn.net> <20261228235326.GM2550@sol>
+Date: Tue, 29 Dec 2026 09:05:19 -0700
+Message-ID: <87cxqk3we8.fsf@trenco.lwn.net>
 X-Mailing-List: ksummit@lists.linux.dev
 List-Id: <ksummit.lists.linux.dev>
 List-Post: <mailto:ksummit@lists.linux.dev>
@@ -55,59 +65,43 @@ List-Unsubscribe: <mailto:ksummit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ksummit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87jykt5gxw.fsf@trenco.lwn.net>
+Content-Type: text/plain
 
-On Mon, Dec 28, 2026 at 12:43:55PM -0700, Jonathan Corbet wrote:
-> The kernel documentation includes translations into Italian, Japanese,
-> Korean, Portuguese, Spanish, and two variants of Chinese; that list has
-> been relatively static for some time.
-> 
-> In the last few weeks, there have been proposals to add translations to
-> Arabic, Hindi, Turkish, and Vietnamese.
-> 
-> I have been supportive of translation efforts in general.  They help to
-> bring developers into our community, both through the translation
-> efforts themselves and by making the documentation more accessible to
-> the vast majority of earthlings for whom English is not a native
-> language.
-> 
-> Whether these new translations should be accepted, though, is not
-> entirely obvious to me.  A translation effort that brings together a
-> community that works to create high-quality documents using consistent
-> terminology in the target language brings value to the kernel.  Somebody
-> who just uses an LLM to crank out a bunch of text in a different
-> language brings little that cannot be had by anybody with a web browser
-> now.  That kind of translation just seems like a way to fill
-> Documentation/ with low-quality text that quickly goes obsolete.
-> 
-> Of course, telling the difference for a fledgling translation project is
-> anything but easy.
-> 
-> So I'm looking for thoughts on how new documentation translation efforts
-> should be judged so that these new projects can be treated consistently
-> and fairly.  Which hoops - if any - should a translation effort have to
-> jump through before being added to the mainline?
+Eric Biggers <ebiggers@kernel.org> writes:
 
-I think translations only belong in-tree if:
+> I think translations only belong in-tree if:
+>
+> - They are maintained by real people at a higher quality than machine
+>   translations.
+>
+> - They are kept up-to-date for every kernel release (since documentation
+>   changes fast, and out-of-date docs are actively harmful).
 
-- They are maintained by real people at a higher quality than machine
-  translations.
+That is an awfully high bar, given that the English documentation is not
+maintained to such a standard.  We have a *lot* of outdated stuff there.
 
-- They are kept up-to-date for every kernel release (since documentation
-  changes fast, and out-of-date docs are actively harmful).
+> - There is a clear and effective policy that regular kernel patches only
+>   update the authoritative English copy, leaving
+>   Documentation/translations/ strictly to the translation maintainers.
+>
+>   (Maybe that's already the policy.  However, in practice lots of
+>   patches update both the original and translations.  Clearly, people
+>   are spending time on it anyway.)
 
-- There is a clear and effective policy that regular kernel patches only
-  update the authoritative English copy, leaving
-  Documentation/translations/ strictly to the translation maintainers.
+There is certainly no *requirement* that patches update the
+translations.  It is not often that people do, but I don't see a reason
+to tell them not to if they want to...?
 
-  (Maybe that's already the policy.  However, in practice lots of
-  patches update both the original and translations.  Clearly, people
-  are spending time on it anyway.)
+> It's a very high bar, especially considering how good machine
+> translations have gotten.  I'm not sure the existing translations meet
+> it, let alone new ones being submitted with LLM assistance.
 
-It's a very high bar, especially considering how good machine
-translations have gotten.  I'm not sure the existing translations meet
-it, let alone new ones being submitted with LLM assistance.
+A good translation project, among other things, tries to maintain a
+consistent set of technical terms; machine translations can be much more
+variable in this regard.  I do think that the best translation projects
+bring value.  Having translated process documentation in particular
+(which is where these projects normally start) is, I think, a way of
+bringing people into our community and letting them know that they are
+welcome.
 
-- Eric
+jon
