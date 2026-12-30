@@ -1,59 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647893;
-	b=FS9sDxlXzpA6/fjfmGZqsiprud2mSoDKfYVFDZn3HZG7p0vb8O0yqM4KQ5/5yo2egRub
-	 yOJaSgLxXZ8Z7ilV007tMVTeGFfjjusCZIwjS/3voKI2nZarzoeVKmnCzo/PKR+m2kbuV
-	 aq21do7AS8bD7XW/4l06jVS3v7P0fofgCs1qWHGSITaAHieqPhx4+n2nyd7nqMemunnJM
-	 Qir8y78sj7If0WFyPVk/E5Kwq63F2hecAmpDXu6XOJWVYjD3mzT4NWfuSWMWkzE0kPj+Y
-	 3zn3MqySZGWJpG2zJD4lpfsWxRGOxxv3yTAVPeiwh8VpFQcCS3S1FoZr3asyvVVUSXA==
+	t=1798652756;
+	b=nDC1eiwr7p47RUxo3+aMehbbJcJMCqKreLmry8O+rJAfrmxFEJ+bmLRs5YAnrL31tveD
+	 3d/DRPv9BxDjPQkb5DeGXV7LvnAKdKt3vrg52bPeBYBNQwDvfH/mD8/SUZskVSYvqRnEV
+	 t1+1V9/SuGoiUax3rrivYR6tnD/jpRfvI6oytjaozYyJ/JkowDW4yHvst0pubEjKKuCOU
+	 RYcRz9KaRkfb2YrvcuuBpqXrvGLCAhX2rgC35HwWiKCUuTmy0Hgokgrg7UanCcYp5KJ7R
+	 uqIyaMM4g/q972VTleXz7wDveI0/1T5lOQp7ILnlSDrsuWRzt99Z2zSynMenqV3ZTSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647893;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ZpyHCRpLA756/fsgh4ah+qIkOyomshqIoKCNOepw+/Q=;
-	b=lZdFuoamPAnsD4WjA5/EG2MzyfdT5J6UOB1jmSJ+W/AmAYP6wMJqL2pvm32r1bIOA3vm
-	 mEziuEtCUUqn26bmUV7bg9h7TWETVjAJmW1y00VFnMUr3OeSJEOABRWzb+QQ7Xc52aLOE
-	 J1+qw4HHQEZUdYvAlzLWN5DmDQkNzpJApu4Mu9HLHdoNhxkVm/WffNdJn+zml7/TBhjdi
-	 rVSlr25fMn4tbBaWq+ZoXDDttHvVmmvc+igF1MnX1DxYlT2CT2b1kFip4SrN3K1IJf8CU
-	 JEKJlZA6EYAq8lTjSnqfGaLTH7RBYJJAHIyPeTU0TX1Aj0WckY232an9JLbVwpUNsSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652756;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=XLT+xsPku8GGgfsQMZ98QnQlsY3JGUWGwfvBdqcwOhs=;
+	b=QIaM35vTvK8S1vkqDtjIMGb//buFhCEbaICJM0p+zQE3nARKuCivjCLQVPy6TrgsG9EB
+	 JImVa0QReErrmdpJsNn6N28ykZ9Y2dMbL+71iVB9gyJuZaucL2+ZBo/+kB+RYRl9gkwXZ
+	 Kt7q1pBmzu+pCsz+eHhUoM8qfh3Dyr+SwPhNNwgD2iV7bu8GUrimSWPDbnPK/iFYK7Pl9
+	 phgNMYYjhf7Zd3hmMOorWRCBLowNHk/o+mg+rQV19h3qm0ln+m6Kmj/ImqwRi0NjZ8aKl
+	 1UQXUYHB0biO8E2ZBXazCnHIRUFowcavohsVrC2SHlHQ9a9nWGzGlUaYmapwHhof3eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Szw4bZFY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=Led2bx2j;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DC5606A683;
-	Wed, 30 Dec 2026 16:24:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96438606A684
+	for <ksummit@lists.linux.dev>; Wed, 30 Dec 2026 17:45:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96438606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Szw4bZFY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F32AF1F000DA;
-	Wed, 30 Dec 2026 16:24:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798647893;
-	bh=ZpyHCRpLA756/fsgh4ah+qIkOyomshqIoKCNOepw+/Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Szw4bZFY1d7dO0DzO7RGJCoLzsosw2RiVxqr5hFozIKUs55zopgcqNAwbzWZq9ueV
-	 0m1VXAHa1iFjwQwV8t3SUK7iC7zJg04vSLmKoiUDuRg+L6mHPRbgTtCFqZjlHjvqYy
-	 Y4CiRG1hBX2VTUYa017kaZ8Lc1QT/55cNwqIsfAtv4pfA4BmnzVN4P2IRDmd7a+ygb
-	 NBhbMw0Wk6oxIq2IicUywa04CxjZaPzCA+2h6CjHxNWYnvHRZK6IL6FZglyGNN05hP
-	 Xi/ZY/mIS8DE1Cs3qU7Z6JMl3lsKDhB+YnUd/Qi2oiwyqfmwkill/oYA6FnFg0arNE
-	 heXEVpovMSifA==
-Date: Wed, 30 Dec 2026 11:24:51 -0500
-From: Sasha Levin <sashal@kernel.org>
-To: Pasha Tatashin <tatashin@kernel.org>
-Cc: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Eric Biggers <ebiggers@kernel.org>, ksummit@lists.linux.dev,
-	linux-doc@vger.kernel.org
-Subject: Re: Acceptance criteria for documentation translations
-Message-ID: <azUwU0DnG_05Cd1T@laps>
-References: <87jykt5gxw.fsf@trenco.lwn.net>
- <20261228235326.GM2550@sol>
- <87cxqk3we8.fsf@trenco.lwn.net>
- <CANiq72nRJYEp0O746ckEYL-9qMMVwwDNU3zhx-TOLphJ3UvbEw@mail.gmail.com>
- <DNXKUM57DP5U.P4N5XX4XX7LB@kernel.org>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=Led2bx2j
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c59f8a10782so827221566b.2
+        for <ksummit@lists.linux.dev>; Wed, 30 Dec 2026 09:45:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1798652754; x=1799257554; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XLT+xsPku8GGgfsQMZ98QnQlsY3JGUWGwfvBdqcwOhs=;
+        b=Led2bx2j3SMlKtbQ+D+7/ZqS+tgd40ZNQevo3LU6/GrrH1BhcobTMUjoaV+mgEHfQK
+         d0gG898uqDcwUf++Sv5CWOCtXN3qsl+bGrLhm00j5JvDTtAFZiGFP28BUZ+rsBpnjSO5
+         ATtbHV5JoJGMl9O6KMzPer9jg4PJh9K96idKM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798652754; x=1799257554;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=XLT+xsPku8GGgfsQMZ98QnQlsY3JGUWGwfvBdqcwOhs=;
+        b=OiSUyiSNxwOV9JnTeg6I00HiHQLbmY5NwlTikPPRLzqrqmtlxlpecHDhkUlvt8N4a5
+         nP10GHdzlrQTrngdBu71oPosdvWXLQWDTFsd35wPXh0QJOXMo0RbpiZLhqgM20G6wy3w
+         cRBAUZ7o6U+P6jdoD+mygVlXlryEntvWfqJlGXmDIvXyZ5vlLdHi35umr7+IxGcdETHI
+         WENCtI/8WkJTkfOjpWDclGSUG5Q7IzNQ58Uc3K5LsBRpYYHq17HB5SWr4YY2PQjLiqoc
+         ws8k8UMvfMhm1U5IeAoCaJrBMNEV4wfkzw/mdjlLt3UuJAgpB+vCtJZugcCc4DcqBTEB
+         hb1Q==
+X-Forwarded-Encrypted: i=1; AL+hErHmZmQVGqLcN/IrA1HBYsdBHErJMJHzi55bXw/amSrI09+vdTjAZ603MzuIYuBMvmrUEJLrDjZa@lists.linux.dev
+X-Gm-Message-State: AB4q+uErQRU6f5+zHFDTtdyOSyK020hSDQOIk6eiTQOdh201OYPk/KGq
+	HGTyai7aIjUe24vxMr0ILlgHJkFjjRDgaD73KiiXnGki13yRJt8Oev1frjt101vsfKjQWBxPA1e
+	8d45daJc=
+X-Gm-Gg: AZFdTZdB78jja0N34hSLWoHhyA9eKvrGx8aFjTcF85yVUhG4Usdja9AGZwS7oO/3zAl
+	JAKzpEuHNNVrpRu+aFzWLSg0v+MIxeb4AuDqV9DWkbAkxSWqypc9GVpjRYaeSIV7uI3evlANT4u
+	pZM1SwcmLjmfvRzV6Z+V6diT6tSszL0IUzHbhuDeNPq12bWw4vlP3vz6NT6pVsIudrxLMj4gf8Q
+	4HkWlDB8IAOfCFcP31HZTnxTeuu6h04kq+W+Ct1HIYlwAr+2q0pfq1o1B2LLxI2gbH8mvw6xyTC
+	65pPEL+PYd2TBMKHCY0bSiYiBXk24s8YYDZSfXWw2tfsHPKrC+vnCp9/Ugmr/947R6KA4+Dg5Um
+	uZOZZQbabx+4PmsGFQj2viA+LntqzEt66MlN5hUOPDRm8/1xO5HjvoX0EL4YhY6SznHUX3TFmNi
+	7JrGGtAaDof8jU0B64NcT+DuhvInCC465I4MnUw85E66D+a1o25+Sgqzo42G97v73sEQOe5+xGz
+	/3W5VpZMtlmeUDNSIzek0GK9QaxCFj86OwrksfkHuMsoYrKTutuu9MsVqLRL3ME7UiWTtjk8gEg
+	hjBlOgFn4bDlMLK7uw6q5snxqKyo35B0Himc1DFD7FhFoqhMF7ff8S2o42yVaFBj4Fwp3QNFS3k
+	Y9LlR0oMEypUbdUL/6Ya0J2Dd
+X-Received: by 2002:a17:907:1ca7:b0:c55:9daa:8e5f with SMTP id a640c23a62f3a-c59ea92e37amr1693117066b.49.1798652753899;
+        Wed, 30 Dec 2026 09:45:53 -0800 (PST)
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com. [209.85.218.47])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6327c2sm1016966466b.53.2026.12.30.09.45.53
+        for <ksummit@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 09:45:53 -0800 (PST)
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c59a1620ef2so1200229866b.1
+        for <ksummit@lists.linux.dev>; Wed, 30 Dec 2026 09:45:53 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE38wN4NWD6lO6hLNvjg1BsEGHAm9wHNjJmsyHUrDAWTpueEtuZaAmnDukN5eirGPGCl5iFmJge@lists.linux.dev
+X-Received: by 2002:a17:907:9610:b0:c40:b59:f with SMTP id a640c23a62f3a-c59ea92f4c7mr1437388466b.47.1798652753000;
+ Wed, 30 Dec 2026 09:45:53 -0800 (PST)
 X-Mailing-List: ksummit@lists.linux.dev
 List-Id: <ksummit.lists.linux.dev>
 List-Post: <mailto:ksummit@lists.linux.dev>
@@ -63,55 +93,121 @@ List-Unsubscribe: <mailto:ksummit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ksummit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <DNXKUM57DP5U.P4N5XX4XX7LB@kernel.org>
+References: <87jykt5gxw.fsf@trenco.lwn.net> <20261228235326.GM2550@sol>
+ <87cxqk3we8.fsf@trenco.lwn.net> <CANiq72nRJYEp0O746ckEYL-9qMMVwwDNU3zhx-TOLphJ3UvbEw@mail.gmail.com>
+ <azSE-kw6Gw1QfUr8@wyuan.org>
+In-Reply-To: <azSE-kw6Gw1QfUr8@wyuan.org>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Wed, 30 Dec 2026 09:45:35 -0800
+X-Gmail-Original-Message-ID: <CAHk-=widS0CR7m6v_LXEhz3UBbC3fzuts6rM9r_rXy6zVdyb2g@mail.gmail.com>
+X-Gm-Features: Aa3M54p2y2sjMi9rMklySvt7DBjutPotSfAiFWnd99vD5X__wiyl7XKlagA3u74
+Message-ID: <CAHk-=widS0CR7m6v_LXEhz3UBbC3fzuts6rM9r_rXy6zVdyb2g@mail.gmail.com>
+Subject: Re: Acceptance criteria for documentation translations
+To: Weijie Yuan <wy@wyuan.org>
+Cc: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Eric Biggers <ebiggers@kernel.org>, ksummit@lists.linux.dev, linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 29, 2026 at 05:41:33PM -0500, Pasha Tatashin wrote:
->On Tue Dec 29, 2026 at 4:42 PM EST, Miguel Ojeda wrote:
->> On Tue, Dec 29, 2026 at 5:05 PM Jonathan Corbet <corbet@lwn.net> wrote:
->>>
->>> A good translation project, among other things, tries to maintain a
->>> consistent set of technical terms; machine translations can be much more
->>> variable in this regard.
->>
->> I think one could have automated translations (at least LLMs can
->> follow a given style, to some degree), while keeping maintainers in
->> the loop and new people still welcome. For instance, it would still be
->> good to review the most important documents to be accurate, to
->> organize the set of technical terms you mention, to pick the right
->> voice, to sample the automatically translated documents from time to
->> time to find ways to keep improving them, etc.
->>
->> If wanted, one could still know which ones were fully automated / not
->> reviewed by tagging them in the generated output. And, like today, one
->> could still refer to the English original when needed, so it seems
->> like a net win (at least from that angle).
->>
->> In fact, by doing that kind of work, i.e. having an LLM go through
->> docs, it is likely more issues would be found in the English
->> originals, and thus it may be a good way to get improvements to the
->> source too. So we could get a feedback loop. Plus more languages and
->> thus possibly more people involved in general.
+On Tue, 29 Dec 2026 at 20:14, Weijie Yuan <wy@wyuan.org> wrote:
 >
->I suspect a model performing the translation should be guardrailed to
->focus on accurate translation rather than judging the factual
->correctness of the source. That said, having LLM agents keep the docs
->factually correct is a good idea, though those would probably be the
->same ones that help with implementing or reviewing the code.
->
->From my personal experience, automated translation is very high quality
->nowadays. Keeping the source documents in English (since the critical
->mass of developers understands it), auto-translating them into various
->languages with in-tree guardrails for language-specific quirks and Linux
->terminology, and auto-publishing them on docs.kernel.org would be the
->preferable way to ensure translations do not get out of sync, while
->still giving language maintainers room to manage translation quality.
+> I have a bit of a impression on this. When just double-checking if
+> there's something missing in my review of a new translation,
+> sometimes LLM would told me: "hey, I think it could be better to say
+> like this ... But it's not on the translator, it's because the
+> English version is not that accurate. I (llm) checked the source
+> code foo.c line 10, so it's better to write like this ..."  But
+> still, we have to take a closer look at whether the llm is really
+> finding an issue or just nitpicking.
 
-This makes a lot of sense, and I think that it'll provide our human translators
-a way to focus just on the 5% that machine translation doesn't do well.
+Ok, that's an interesting different issue with our docs: I doubt a lot
+of core kernel developers actually read our documentation very often
+(I certainly don't), so things likely go stale (or were never quite
+right to begin with).
 
--- 
-Thanks,
-Sasha
+So I asked my tireless helper to check things. I limited it to some
+core locking documentation just to do a quick run of things. Quoting
+the summary:
+
+ "It's common, so Weijie didn't just hit unusual cases. I found 22 real
+  errors in the 20 files of the pilot (39k words), and 11 of the files
+  have at least one. I'd say 9 of the 22 could lead someone to write
+  broken code or make a wrong decision. I read code to check these and
+  ran nothing.
+
+  The clearest ones:
+
+   - hwspinlock.rst:326: the example code has the hwspin_trylock() test
+     backwards. It returns 0 on success, but the example treats 0 as
+     "already taken". It has been that way since 2011.
+
+   - robust-futex-ABI.rst:182: says the exit walk handles a million list
+     entries. The limit has been 2048 since 2006, and this is userspace
+     ABI.
+
+   - vfs.rst:901: says that without ->writepages you get
+     mpage_writepages. You actually get nothing: do_writepages() returns
+     0 and writes nothing.
+
+   - vfs.rst:774: says adding pages to the page cache needs
+     invalidate_lock exclusively. It's taken shared. That came in with a
+     2025 commit that was updating the docs.
+
+   - filesystems/locking.rst:597: says ->fault runs with mmap_lock held
+     for read. Since 2023 it may hold only the per-VMA lock.
+
+   - preempt-locking.rst:88: says holding "any locks" disables
+     preemption. That was never true for mutexes, and on PREEMPT_RT it
+     isn't true for spinlocks either.
+
+  Nine of the 22 were wrong when written, and the other 13 went stale.
+  So checking docs only when the code changes would miss a good part of
+  them. Several also contradict another document, or even another line
+  in the same file"
+
+I didn't check them all, but the clearest ones are indeed pretty
+clear. None of it strikes me as some huge problem, but I think that
+first line is the interesting one: "It's common, so Weijie didn't just
+hit unusual cases".
+
+A separate small run of "random sampling" of other docs found the
+results from the locking docs were representative - the random
+sampling found very similar error rates.
+
+NOTE! None of it makes me think the errors are catastrophic. It's just
+'not right". Examples from the random sampling:
+
+   - iou-zcrx.rst: the setup example assigns khead twice and never sets
+     ktail, which it uses later.
+
+   - sdio-function-drivers.rst: it says the SDIO irq handler must not
+     sleep. The handler runs in process context and has to do sleeping
+     register I/O to clear the irq. The document's own reference driver
+     does exactly that, and the document is less than a month old.
+
+   - cpu-hotplug-spec.rst: it recommends additional_cpus=, which was
+     removed in 2008.
+
+   - cpu-hotplug-spec.rst, again: it tells firmware to mark hotpluggable
+     CPUs with just Enabled=0. On bare metal we now ignore those entries
+     unless the ACPI 6.3 Online Capable bit is set.
+
+   - hdspm.rst: it says to use a clock source control that went away in
+     2011, instead of the one that actually works.
+
+   - hdspm.rst, again: it says the mixer control takes two values, but
+     it has always taken three.
+
+   - pat.rst: it suggests set_memory_wc() on an ioremap_uc() mapping.
+     That does __pa() on an ioremap address.
+
+so it's a mixture of just simple copy-and-paste errors, things that
+have never been true, and things that have become stale over the
+years.
+
+I think the automation could be more than the translation side.
+Judging from my quick test, I suspect somebody could just run a quick
+"fix obvious documentation bugs" with one of the better models
+(obviously I told it to not be nitpicky, and to only look for strong
+statements in the documentation and then check them against the code).
+
+          Linus
